@@ -1,21 +1,25 @@
-import React from 'react'
-import './Home.css'
-import Sidebar from '../../Component/NavBar/SideBar/Sidebar'
-import Feed from '../../Component/Feed/Feed'
-import { useState } from 'react'
+import React, { useState } from "react";
+import Sidebar from "../../Component/NavBar/SideBar/Sidebar";
+import Feed from "../../Component/Feed/Feed";
 
-const Home = ({sidebar}) => {
-
+const Home = ({ sidebar }) => {
   const [category, setCategory] = useState(0);
 
   return (
-    <>
-      <Sidebar sidebar={sidebar} category={category} setCategory={setCategory}/>
-      <div className={`container ${sidebar?"": 'large-container'}`}>
-        <Feed category={category}/>
-      </div>
-    </>
-  )
-}
+    <div className="flex">
+      {/* Sidebar */}
+      <Sidebar sidebar={sidebar} category={category} setCategory={setCategory} />
 
-export default Home
+      {/* Main Feed Section */}
+      <div
+        className={`bg-[#f9f9f9] w-full py-5 ${
+          sidebar ? "pl-[17%] pr-[2%]" : "pl-[7%] pr-[2%]"
+        } md:pl-[5%] md:pr-[5%]`}
+      >
+        <Feed category={category} />
+      </div>
+    </div>
+  );
+};
+
+export default Home;
